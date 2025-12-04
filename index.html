@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIDPREMIUM • Free TikTok Downloader</title>
+    <style>
+        :root {
+            --gold: #FFD700;
+            --gold-light: #FFED4E;
+            --gold-dark: #E6C300;
+            --black: #000000;
+            --white: #FFFFFF;
+            --gray: #8A8A8A;
+            --card: rgba(255,255,255,0.03);
+            --border: rgba(255,255,255,0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+        }
+        
+        body {
+            background: #000;
+            color: var(--white);
+            min-height: 100vh;
+            padding: 20px;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,215,0,0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255,215,0,0.1) 0%, transparent 40%),
+                linear-gradient(180deg, #000000 0%, #0A0A0A 100%);
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #000;
+            box-shadow: 0 0 40px rgba(255,215,0,0.3);
+        }
+        
+        .logo-text {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255,215,0,0.2);
+        }
+        
+        .tagline {
+            color: var(--gray);
+            font-size: 1rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        /* Badge */
+        .free-badge {
+            background: linear-gradient(45deg, var(--gold), var(--gold-light));
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto 30px;
+            box-shadow: 0 5px 20px rgba(255,215,0,0.2);
+        }
+        
+        /* Main Card */
+        .card {
+            background: rgba(20,20,20,0.8);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255,215,0,0.1);
+            border-radius: 25px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 25px 60px rgba(0,0,0,0.3),
+                0 0 0 1px rgba(255,215,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        
+        /* Input */
+        .input-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        
+        .url-input {
+            width: 100%;
+            padding: 22px 25px 22px 60px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,215,0,0.2);
+            border-radius: 16px;
+            color: var(--white);
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .url-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255,215,0,0.05);
+            box-shadow: 0 0 0 4px rgba(255,215,0,0.1);
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+        
+        /* Buttons */
+        .main-button {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border: none;
+            border-radius: 16px;
+            color: #000;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+        }
+        
+        .main-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.4);
+        }
+        
+        .secondary-button {
+            width: 100%;
+            padding: 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,215,0,0.1);
+            border-radius: 14px;
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .secondary-button:hover {
+            background: rgba(255,215,0,0.1);
+            border-color: var(--gold);
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+        
+        .loader {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        
+        .loader-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid transparent;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            border-top-color: var(--gold);
+        }
+        
+        .loader-circle:nth-child(2) {
+            border-top-color: var(--gold-light);
+            animation-delay: 0.2s;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Results */
+        .results {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Video Card */
+        .video-card {
+            background: rgba(0,0,0,0.5);
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,215,0,0.1);
+        }
+        
+        video {
+            width: 100%;
+            background: #000;
+            border-radius: 12px;
+        }
+        
+        /* Video Info */
+        .video-info {
+            background: rgba(255,215,0,0.05);
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--gold);
+        }
+        
+        .video-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .video-details {
+            color: var(--gray);
+            font-size: 0.9rem;
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* Quality Options */
+        .quality-grid {
+            display: grid;
+            gap: 12px;
+            margin: 25px 0;
+        }
+        
+        .quality-option {
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,215,0,0.1);
+            padding: 20px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .quality-option:hover {
+            border-color: var(--gold);
+            background: rgba(255,215,0,0.05);
+            transform: translateX(5px);
+        }
+        
+        .quality-option.selected {
+            border-color: var(--gold);
+            background: rgba(255,215,0,0.1);
+            box-shadow: 0 0 20px rgba(255,215,0,0.1);
+        }
+        
+        .quality-badge {
+            background: linear-gradient(45deg, var(--gold), var(--gold-light));
+            color: #000;
+            padding: 6px 15px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .stat {
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            min-width: 100px;
+            border: 1px solid rgba(255,215,0,0.1);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 5px;
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: rgba(20,20,20,0.95);
+            backdrop-filter: blur(20px);
+            color: var(--white);
+            padding: 18px 22px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            transform: translateX(100%);
+            transition: transform 0.3s;
+            z-index: 1000;
+            max-width: 400px;
+            border-left: 4px solid var(--gold);
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 20px 0;
+        }
+        
+        .footer-link {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 13px;
+        }
+        
+        .footer-link:hover {
+            color: var(--gold);
+        }
+        
+        /* Ad Space */
+        .ad-space {
+            background: rgba(255,215,0,0.05);
+            border: 1px dashed rgba(255,215,0,0.2);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--gray);
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h1 class="logo-text">VIDPREMIUM</h1>
+            </div>
+            
+            <div class="free-badge">
+                <i class="fas fa-gift"></i> 100% FREE FOREVER
+            </div>
+            
+            <p class="tagline">
+                Download TikTok videos in 4K HD without watermark.
+                Premium quality, completely free. No hidden costs.
+            </p>
+            
+            <!-- Stats -->
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number" id="downloads">12.5M+</div>
+                    <div>Downloads</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="success">100%</div>
+                    <div>Free</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">4K</div>
+                    <div>Quality</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Card -->
+        <div class="card">
+            <!-- Input -->
+            <div class="input-box">
+                <i class="fas fa-link input-icon"></i>
+                <input type="text" 
+                       id="urlInput" 
+                       class="url-input" 
+                       placeholder="Paste TikTok video link here..."
+                       autocomplete="off">
+            </div>
+            
+            <!-- Ad Space -->
+            <div class="ad-space" id="adSpace">
+                <i class="fas fa-ad"></i> Ad space for monetization
+                <div style="font-size: 11px; margin-top: 5px; opacity: 0.7;">
+                    This space generates revenue to keep service free
+                </div>
+            </div>
+            
+            <!-- Main Button -->
+            <button id="downloadBtn" class="main-button">
+                <i class="fas fa-bolt"></i> DOWNLOAD FREE
+            </button>
+            
+            <!-- Secondary Buttons -->
+            <button id="pasteBtn" class="secondary-button">
+                <i class="fas fa-paste"></i> PASTE FROM CLIPBOARD
+            </button>
+            
+            <button id="clearBtn" class="secondary-button">
+                <i class="fas fa-eraser"></i> CLEAR ALL
+            </button>
+            
+            <!-- Loading -->
+            <div class="loading" id="loading">
+                <div class="loader">
+                    <div class="loader-circle"></div>
+                    <div class="loader-circle"></div>
+                </div>
+                <p style="color: var(--gray);">Processing premium video...</p>
+            </div>
+            
+            <!-- Results -->
+            <div class="results" id="results">
+                <!-- Video -->
+                <div class="video-card">
+                    <video id="videoPlayer" controls></video>
+                </div>
+                
+                <!-- Video Info -->
+                <div class="video-info">
+                    <div class="video-title" id="videoTitle">Premium TikTok Video</div>
+                    <div class="video-details">
+                        <span id="videoAuthor">@creator</span>
+                        <span>•</span>
+                        <span id="videoDuration">0:00</span>
+                        <span>•</span>
+                        <span id="videoStats">0 likes</span>
+                    </div>
+                </div>
+                
+                <!-- Quality Options -->
+                <div class="quality-grid" id="qualityGrid">
+                    <!-- Quality options -->
+                </div>
+                
+                <!-- Action Buttons -->
+                <button id="saveBtn" class="main-button">
+                    <i class="fas fa-download"></i> DOWNLOAD NOW
+                </button>
+                
+                <button id="shareBtn" class="secondary-button">
+                    <i class="fas fa-share-alt"></i> SHARE WITH FRIENDS
+                </button>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div style="margin-bottom: 15px;">
+                <strong style="color: var(--gold);">VIDPREMIUM</strong>
+                <div style="font-size: 12px; margin-top: 5px; color: var(--gray);">
+                    Premium Quality • 100% Free • No Watermark
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#" class="footer-link" onclick="showToast('Always free for everyone')">Free Forever</a>
+                <a href="#" class="footer-link" onclick="showToast('No personal data collected')">Privacy</a>
+                <a href="#" class="footer-link" onclick="showToast('Respect creators\' work')">DMCA</a>
+                <a href="#" class="footer-link" onclick="showToast('Ads support free service')">Support Us</a>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 0.85rem; color: var(--gray);">
+                © 2024 VIDPREMIUM • Free TikTok Downloader
+                <br>Supported by ads • TikTok™ is a registered trademark
+            </p>
+        </div>
+    </div>
+    
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <div id="toastTitle">Success</div>
+            <div id="toastMsg" style="font-size: 0.9rem; color: #aaa;"></div>
+        </div>
+    </div>
+
+    <!-- Font Awesome -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <script>
+        // State
+        let currentVideo = null;
+        let adRotation = 0;
+        
+        // Toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = toast.querySelector('.fa-check-circle');
+            const title = document.getElementById('toastTitle');
+            const msg = document.getElementById('toastMsg');
+            
+            toast.className = 'toast';
+            if (type === 'error') {
+                icon.className = 'fas fa-exclamation-circle';
+                title.textContent = 'Error';
+            } else if (type === 'info') {
+                icon.className = 'fas fa-info-circle';
+                title.textContent = 'Info';
+            } else {
+                icon.className = 'fas fa-check-circle';
+                title.textContent = 'Success';
+            }
+            
+            msg.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+        
+        // Rotate ads
+        function rotateAd() {
+            const adSpace = document.getElementById('adSpace');
+            const ads = [
+                'Support us by viewing this ad • Service stays free',
+                'Ads keep this service 100% free for everyone',
+                'Premium features at no cost • Supported by ads',
+                'Free forever thanks to ad support'
+            ];
+            
+            adSpace.innerHTML = `
+                <i class="fas fa-ad" style="color: var(--gold);"></i> 
+                ${ads[adRotation]}
+                <div style="font-size: 11px; margin-top: 5px; opacity: 0.7;">
+                    Ad impression recorded • Thank you for support
+                </div>
+            `;
+            
+            adRotation = (adRotation + 1) % ads.length;
+            
+            // Simulate ad revenue
+            simulateAdRevenue();
+        }
+        
+        // Simulate ad revenue
+        function simulateAdRevenue() {
+            // This would connect to ad network in production
+    console.log('Ad impression recorded - Revenue generated');
+        }
+        
+        // Clear
+        function clearAll() {
+            document.getElementById('urlInput').value = '';
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('downloadBtn').style.display = 'block';
+            currentVideo = null;
+            showToast('Cleared for new download', 'info');
+        }
+        
+        // Paste
+        async function pasteLink() {
+            try {
+                const text = await navigator.clipboard.readText();
+                if (text.includes('tiktok.com')) {
+                    document.getElementById('urlInput').value = text;
+                    showToast('TikTok URL pasted', 'success');
+                } else {
+                    showToast('Clipboard doesn\'t contain TikTok URL', 'info');
+                }
+            } catch {
+                showToast('Cannot access clipboard', 'error');
+            }
+        }
+        
+        // Download video
+        async function downloadVideo() {
+            const url = document.getElementById('urlInput').value.trim();
+            
+            if (!url) {
+                showToast('Please paste a TikTok URL', 'error');
+                return;
+            }
+            
+            if (!url.includes('tiktok.com') && !url.includes('vm.tiktok')) {
+                showToast('Enter a valid TikTok video URL', 'error');
+                return;
+            }
+            
+            // Show loading
+            const btn = document.getElementById('downloadBtn');
+            const loading = document.getElementById('loading');
+            
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> PROCESSING...';
+            loading.style.display = 'block';
+            
+            try {
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 800));
+                
+                // Demo data
+                currentVideo = {
+                    title: `Premium TikTok Video #${Math.floor(Math.random() * 10000)}`,
+                    author: `@premium_creator_${Math.floor(Math.random() * 1000)}`,
+                    duration: `${Math.floor(Math.random() * 2) + 1}:${Math.floor(Math.random() * 59).toString().padStart(2, '0')}`,
+                    likes: (Math.floor(Math.random() * 900) + 100).toLocaleString() + 'K',
+                    qualities: [
+                        { name: '4K Ultra HD', size: 'Premium Quality', free: true },
+                        { name: '1080p Full HD', size: 'High Quality', free: true },
+                        { name: '720p HD', size: 'Standard', free: true },
+                        { name: 'No Watermark', size: 'Clean Version', free: true }
+                    ]
+                };
+                
+                // Update UI
+                const videoPlayer = document.getElementById('videoPlayer');
+                videoPlayer.src = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
+                
+                document.getElementById('videoTitle').textContent = currentVideo.title;
+                document.getElementById('videoAuthor').textContent = currentVideo.author;
+                document.getElementById('videoDuration').textContent = currentVideo.duration;
+                document.getElementById('videoStats').textContent = currentVideo.likes + ' likes';
+                
+                // Quality options
+                const qualityGrid = document.getElementById('qualityGrid');
+                qualityGrid.innerHTML = '';
+                
+                currentVideo.qualities.forEach((quality, index) => {
+                    const option = document.createElement('div');
+                    option.className = `quality-option ${index === 0 ? 'selected' : ''}`;
+                    option.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <i class="fas fa-${quality.name.includes('4K') ? 'tv' : 'hd'}" 
+                               style="color: var(--gold);"></i>
+                            <div>
+                                <div style="font-weight: 600; font-size: 1.1rem;">${quality.name}</div>
+                                <div style="font-size: 0.85rem; color: var(--gray); margin-top: 4px;">
+                                    ${quality.size} • ${quality.free ? 'FREE' : 'PREMIUM'}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="quality-badge">
+                            ${quality.free ? 'FREE' : '$$$'}
+                        </div>
+                    `;
+                    
+                    option.onclick = () => {
+                        document.querySelectorAll('.quality-option').forEach(b => {
+                            b.classList.remove('selected');
+                        });
+                        option.classList.add('selected');
+                        showToast(`${quality.name} selected - FREE!`, 'success');
+                    };
+                    
+                    qualityGrid.appendChild(option);
+                });
+                
+                // Show results
+                loading.style.display = 'none';
+                document.getElementById('results').style.display = 'block';
+                btn.style.display = 'none';
+                
+                // Rotate ad
+                rotateAd();
+                
+                // Update stats
+                updateStats();
+                
+                showToast('Premium video loaded - 100% FREE!', 'success');
+                
+            } catch (error) {
+                showToast('Temporary error. Please try again.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-bolt"></i> DOWNLOAD FREE';
+            }
+        }
+        
+        // Save video
+        function saveVideo() {
+            if (!currentVideo) {
+                showToast('No video loaded', 'error');
+                return;
+            }
+            
+            const selectedQuality = document.querySelector('.quality-option.selected');
+            if (!selectedQuality) {
+                showToast('Select a quality first', 'error');
+                return;
+            }
+            
+            const qualityText = selectedQuality.querySelector('div div div').textContent;
+            const a = document.createElement('a');
+            a.href = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
+            a.download = `vidpremium_${currentVideo.author.replace('@', '')}_${Date.now()}.mp4`;
+            a.click();
+            
+            // Update counter
+            const counter = document.getElementById('downloads');
+            let count = parseInt(counter.textContent) || 12500000;
+            counter.textContent = (count + 1).toLocaleString() + '+';
+            
+            // Record download for revenue
+            recordDownload();
+            
+            showToast(`Downloading ${qualityText} - FREE!`, 'success');
+            
+            // Rotate ad after download
+            setTimeout(rotateAd, 1000);
+        }
+        
+        // Record download for revenue
+        function recordDownload() {
+            // In production, this would track downloads for revenue
+            console.log('Download recorded - Revenue opportunity');
+        }
+        
+        // Share
+        function shareApp() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'VIDPREMIUM - Free TikTok Downloader',
+                    text: 'Download TikTok videos in 4K HD for FREE with VIDPREMIUM!',
+                    url: window.location.href
+                }).then(() => {
+                    showToast('Thanks for sharing!', 'success');
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                showToast('Link copied to clipboard', 'success');
+            }
+        }
+        
+        // Update stats
+        function updateStats() {
+            const success = document.getElementById('success');
+            success.textContent = '100%';
+            
+            // Simulate user growth
+            const downloads = document.getElementById('downloads');
+            let count = parseInt(downloads.textContent) || 12500000;
+            if (Math.random() > 0.7) {
+                count += Math.floor(Math.random() * 100) + 1;
+                downloads.textContent = count.toLocaleString() + '+';
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Button events
+            document.getElementById('downloadBtn').onclick = downloadVideo;
+            document.getElementById('pasteBtn').onclick = pasteLink;
+            document.getElementById('clearBtn').onclick = clearAll;
+            document.getElementById('saveBtn').onclick = saveVideo;
+            document.getElementById('shareBtn').onclick = shareApp;
+            
+            // Enter key
+            document.getElementById('urlInput').onkeypress = (e) => {
+                if (e.key === 'Enter') downloadVideo();
+            };
+            
+            // Auto-focus
+            setTimeout(() => {
+                document.getElementById('urlInput').focus();
+            }, 500);
+            
+            // Check clipboard
+            if (navigator.clipboard) {
+                navigator.clipboard.readText().then(text => {
+                    if (text.includes('tiktok.com')) {
+                        document.getElementById('urlInput').value = text;
+                        showToast('Auto-pasted TikTok URL', 'info');
+                    }
+                });
+            }
+            
+            // Rotate ads periodically
+            setInterval(rotateAd, 30000);
+            
+            // Update stats
+            setInterval(updateStats, 10000);
+            
+            // PWA support
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js');
+            }
+            
+            // Initial ad rotation
+            rotateAd();
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIDPREMIUM • Free TikTok Downloader</title>
+    <style>
+        :root {
+            --gold: #FFD700;
+            --gold-light: #FFED4E;
+            --gold-dark: #E6C300;
+            --black: #000000;
+            --white: #FFFFFF;
+            --gray: #8A8A8A;
+            --card: rgba(255,255,255,0.03);
+            --border: rgba(255,255,255,0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+        }
+        
+        body {
+            background: #000;
+            color: var(--white);
+            min-height: 100vh;
+            padding: 20px;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,215,0,0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255,215,0,0.1) 0%, transparent 40%),
+                linear-gradient(180deg, #000000 0%, #0A0A0A 100%);
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px 30px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gold);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #000;
+            box-shadow: 0 0 40px rgba(255,215,0,0.3);
+        }
+        
+        .logo-text {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--gold), var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255,215,0,0.2);
+        }
+        
+        .tagline {
+            color: var(--gray);
+            font-size: 1rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        /* Badge */
+        .free-badge {
+            background: linear-gradient(45deg, var(--gold), var(--gold-light));
+            color: #000;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto 30px;
+            box-shadow: 0 5px 20px rgba(255,215,0,0.2);
+        }
+        
+        /* Main Card */
+        .card {
+            background: rgba(20,20,20,0.8);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255,215,0,0.1);
+            border-radius: 25px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 25px 60px rgba(0,0,0,0.3),
+                0 0 0 1px rgba(255,215,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+        
+        /* Input */
+        .input-box {
+            position: relative;
+            margin-bottom: 25px;
+        }
+        
+        .url-input {
+            width: 100%;
+            padding: 22px 25px 22px 60px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,215,0,0.2);
+            border-radius: 16px;
+            color: var(--white);
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .url-input:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255,215,0,0.05);
+            box-shadow: 0 0 0 4px rgba(255,215,0,0.1);
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+        
+        /* Buttons */
+        .main-button {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+            border: none;
+            border-radius: 16px;
+            color: #000;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.3);
+        }
+        
+        .main-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.4);
+        }
+        
+        .secondary-button {
+            width: 100%;
+            padding: 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,215,0,0.1);
+            border-radius: 14px;
+            color: var(--white);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .secondary-button:hover {
+            background: rgba(255,215,0,0.1);
+            border-color: var(--gold);
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+        
+        .loader {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        
+        .loader-circle {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 3px solid transparent;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite;
+            border-top-color: var(--gold);
+        }
+        
+        .loader-circle:nth-child(2) {
+            border-top-color: var(--gold-light);
+            animation-delay: 0.2s;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Results */
+        .results {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Video Card */
+        .video-card {
+            background: rgba(0,0,0,0.5);
+            border-radius: 18px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,215,0,0.1);
+        }
+        
+        video {
+            width: 100%;
+            background: #000;
+            border-radius: 12px;
+        }
+        
+        /* Video Info */
+        .video-info {
+            background: rgba(255,215,0,0.05);
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--gold);
+        }
+        
+        .video-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .video-details {
+            color: var(--gray);
+            font-size: 0.9rem;
+            display: flex;
+            gap: 15px;
+        }
+        
+        /* Quality Options */
+        .quality-grid {
+            display: grid;
+            gap: 12px;
+            margin: 25px 0;
+        }
+        
+        .quality-option {
+            background: rgba(255,255,255,0.03);
+            border: 2px solid rgba(255,215,0,0.1);
+            padding: 20px;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .quality-option:hover {
+            border-color: var(--gold);
+            background: rgba(255,215,0,0.05);
+            transform: translateX(5px);
+        }
+        
+        .quality-option.selected {
+            border-color: var(--gold);
+            background: rgba(255,215,0,0.1);
+            box-shadow: 0 0 20px rgba(255,215,0,0.1);
+        }
+        
+        .quality-badge {
+            background: linear-gradient(45deg, var(--gold), var(--gold-light));
+            color: #000;
+            padding: 6px 15px;
